@@ -7,7 +7,6 @@ export class FabricaItens {
   static criar(dto: ItemDTO): ItemAcademico {
     switch (dto.tipo) {
       case "ATIVIDADE_PRATICA": {
-        // 1. criar o objeto
         const item = new AtividadePratica(
           dto.id,
           dto.titulo,
@@ -19,12 +18,11 @@ export class FabricaItens {
           dto.dataCriacao ? new Date(dto.dataCriacao) : undefined
         );
 
-        // 2. recolocar os passos do checklist
-        for (const passo of dto.checklist) {
-          item.adicionarPasso(passo.descricao);
-        }
+       dto.checklist.forEach((passo, indice) => {
+  item.adicionarPasso(passo.descricao);
+  item.marcarPasso(indice, passo.feita);
+});
 
-        // 3. se estava concluída, restaurar o estado
         if (dto.concluida) {
           item.marcarComoConcluida(
             dto.dataConclusao ? new Date(dto.dataConclusao) : undefined
@@ -34,8 +32,13 @@ export class FabricaItens {
         return item;
       }
 
-      // TODO: case "TRABALHO_EM_GRUPO"
-      // TODO: case "LEMBRETE"
+      case "TRABALHO_EM_GRUPO":
+        // FALTA: depende da classe TrabalhoEmGrupo
+        throw new ErroDominio("TrabalhoEmGrupo ainda não implementado.");
+
+      case "LEMBRETE":
+        // FALTA: depende da classe Lembrete
+        throw new ErroDominio("Lembrete ainda não implementado.");
 
       default:
         throw new ErroDominio("Tipo de item desconhecido.");
