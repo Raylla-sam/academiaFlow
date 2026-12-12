@@ -19,7 +19,10 @@ export abstract class ItemAcademico {
 
     //getters ==============================================
 
-
+    obterId():string {
+        return this.id;
+    }
+    
     obterTitulo():string {
         return this.titulo;
     }
