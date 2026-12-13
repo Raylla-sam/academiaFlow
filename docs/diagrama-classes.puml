@@ -70,6 +70,7 @@ package dominio {
     
       + constructor(id: string, titulo: string, descricao: string, workspaceId: string, dataCriacao?: Date)
       + consultarIdentificador(): string
+      + obterId(): string
       + obterTitulo(): string
       + obterDescricao(): string
       + obterDataCriacao(): Date
@@ -233,7 +234,7 @@ package dominio {
   }
 
   ' ===================== AGREGADOS =====================
-  class Workspace {
+    class Workspace {
     - codigo: string {readOnly}
     - nome: string
     - professor: string
@@ -242,6 +243,8 @@ package dominio {
     - itens: ItemAcademico[]
     --
     + constructor(codigo: string, nome: string, professor: string, salaOuLink?: string, horario?: string)
+    - {static} validarTexto(valor: string, campo: string): string
+    - atividades(): ItemAcademico[]
     + obterCodigo(): string
     + obterNome(): string
     + obterProfessor(): string
@@ -250,11 +253,13 @@ package dominio {
     + adicionarItem(item: ItemAcademico): void
     + buscarPorId(id: string): ItemAcademico | undefined
     + removerItem(id: string): boolean
-    + listarItens(): readonly ItemAcademico[]
+    + listar(): readonly ItemAcademico[]
+    + listarItens(): ItemAcademico[]
     + listarPendentes(agora?: Date): ItemAcademico[]
     + listarConcluidos(): ItemAcademico[]
     + listarAtrasados(agora?: Date): ItemAcademico[]
     + totalAtividades(): number
+    + totalConclusao(): number
     + taxaConclusao(): number
     + buscarPorTexto(palavra: string): ItemAcademico[]
     + filtrar(filtro: FiltroItem): ItemAcademico[]
@@ -262,10 +267,14 @@ package dominio {
     + paraDTO(): WorkspaceDTO
   }
   note right of Workspace
-    adicionarItem lança ErroDominio se o workspaceId do item
-    for diferente do código ou se o id já existir.
-    ordenar devolve uma cópia ordenada; a lista interna não muda.
-    Listas pendentes e concluídos, totalAtividades e taxaConclusao
+    Construtor: código, nome e professor não podem ser
+    vazios nem só espaços (validarTexto lança ErroDominio).
+    adicionarItem lança ErroDominio se o id já existir ou se
+    o workspaceId do item for diferente do código.
+    removerItem devolve false se o id não existir.
+    listarItens (por data de criação) e ordenar devolvem
+    cópias ordenadas; a lista interna não muda.
+    Pendentes, concluídos, totalAtividades e taxaConclusao
     contam só itens com contaComoAtividade().
   end note
 
