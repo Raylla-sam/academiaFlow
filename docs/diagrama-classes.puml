@@ -311,14 +311,18 @@ package dominio {
 
 package visao {
   class RepositorioLocalStorage {
-    - chave: string
+    - chave: string {readOnly}
+    --
+    + constructor(chave?: string)
     + carregar(): Estudante | null
     + salvar(estudante: Estudante): void
+    - pareceEstudanteDTO(valor: unknown): boolean
   }
   note right of RepositorioLocalStorage
     Única classe que toca no localStorage.
     Salvar: paraDTO() e JSON.stringify.
     Carregar: JSON.parse e FabricaItens.
+    pareceEstudanteDTO valida o JSON (evita any).
   end note
 }
 
