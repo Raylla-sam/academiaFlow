@@ -2,7 +2,7 @@ import type { Estudante } from "./Estudante";
 import type { ItemAcademico } from "./itens/ItemAcademico";
 import { FiltroLembretesFixados} from "./filtros/FiltroLembretesFixados";
 import { OrdenarPorPrazo } from "./ordenacao/OrdenarPorPrazo";
-import { estaEntre , fimDoDia, somarDias} from "./util/datas";
+import { inicioDoDia , fimDoDia, somarDias} from "./util/datas";
 
 export class PainelGeral { 
     private estudante: Estudante;
@@ -34,7 +34,7 @@ export class PainelGeral {
     concluidasNoPeriodo(inicio: Date, fim: Date): number { 
         return this.estudante.listarTodosOsItens().filter((item) => {
             const conclusao = item.obterDataConclusao(); return(
-                item.contaComoAtividade() && item.estaConcluido() && conclusao != undefined && estaEntre(conclusao, inicio, fim )
+                item.contaComoAtividade() && item.estaConcluido() && conclusao != undefined && inicioDoDia(conclusao) >= inicio && fimDoDia(conclusao) <= fim
             );
         }).length;
     }
