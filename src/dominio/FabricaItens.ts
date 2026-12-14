@@ -1,10 +1,14 @@
-import { ItemAcademico } from "./itens/ItemAcademico";
+import type { ItemAcademico } from "./itens/ItemAcademico";
 import { AtividadePratica } from "./itens/AtividadePratica";
+import { TrabalhoEmGrupo } from "./itens/TrabalhoEmGrupo";
+import { Lembrete } from "./itens/Lembrete";
+import { Workspace } from "./Workspace";
+import { Estudante } from "./Estudante";
 import { ErroDominio } from "./erros/ErroDominio";
-import type { ItemDTO } from "./tipos/dtos";
+import type { ItemDTO, EstudanteDTO } from "./tipos/dtos";
 
 export class FabricaItens {
-  static criar(dto: ItemDTO): ItemAcademico {
+  static criarItem(dto: ItemDTO): ItemAcademico {
     switch (dto.tipo) {
       case "ATIVIDADE_PRATICA": {
         const item = new AtividadePratica(
@@ -18,10 +22,10 @@ export class FabricaItens {
           dto.dataCriacao ? new Date(dto.dataCriacao) : undefined
         );
 
-       dto.checklist.forEach((passo, indice) => {
-  item.adicionarPasso(passo.descricao);
-  item.marcarPasso(indice, passo.feita);
-});
+        dto.checklist.forEach((passo, indice) => {
+          item.adicionarPasso(passo.descricao);
+          item.marcarPasso(indice, passo.feita);
+        });
 
         if (dto.concluida) {
           item.marcarComoConcluida(
@@ -33,15 +37,57 @@ export class FabricaItens {
       }
 
       case "TRABALHO_EM_GRUPO":
-        // FALTA: depende da classe TrabalhoEmGrupo
-        throw new ErroDominio("TrabalhoEmGrupo ainda não implementado.");
+        return new TrabalhoEmGrupo(
+          dto.id,
+          dto.titulo,
+          dto.descricao,
+          dto.workspaceId,
+          new Date(dto.dataLimite),
+          dto.papelDoAluno,
+          dto.colegasDeEquipe,
+          dto.etapas,
+          dto.dataCriacao ? new Date(dto.dataCriacao) : undefined,
+          dto.concluida,
+          dto.dataConclusao ? new Date(dto.dataConclusao) : undefined
+        );
 
       case "LEMBRETE":
-        // FALTA: depende da classe Lembrete
-        throw new ErroDominio("Lembrete ainda não implementado.");
+        return new Lembrete(
+          dto.id,
+          dto.titulo,
+          dto.descricao,
+          dto.workspaceId,
+          dto.etiqueta,
+          dto.dataAviso ? new Date(dto.dataAviso) : undefined,
+          dto.fixado,
+          dto.arquivado,
+          dto.dataCriacao ? new Date(dto.dataCriacao) : undefined
+        );
 
       default:
         throw new ErroDominio("Tipo de item desconhecido.");
     }
+  }
+
+  static criarEstudante(dados: EstudanteDTO): Estudante {
+    const estudante = new Estudante(dados.nome);
+
+    for (const wsDTO of dados.workspaces) {
+      const workspace = new Workspace(
+        wsDTO.codigo,
+        wsDTO.nome,
+        wsDTO.professor,
+        wsDTO.salaOuLink,
+        wsDTO.horario
+      );
+
+      for (const itemDTO of wsDTO.itens) {
+        workspace.adicionarItem(FabricaItens.criarItem(itemDTO));
+      }
+
+      estudante.adicionarWorkspace(workspace);
+    }
+
+    return estudante;
   }
 }
