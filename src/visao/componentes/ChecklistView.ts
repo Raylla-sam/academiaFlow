@@ -1,24 +1,30 @@
 import type { ItemChecklist } from "../../dominio/tipos/ItemChecklist";
+import { el } from "./ui";
 
-export function criarChecklist(passos: readonly ItemChecklist[]): HTMLElement {
-  const lista = document.createElement("ul");
-  lista.className = "checklist";
+// Lista de passos com caixas de marcar.
+// Quando o usuário marca/desmarca, chama aoMarcar(indice, feita).
+export function criarChecklist(
+  passos: readonly ItemChecklist[],
+  aoMarcar: (indice: number, feita: boolean) => void
+): HTMLElement {
+  const lista = el("ul", "checklist");
 
-  for (const passo of passos) {
-    const linha = document.createElement("li");
-    linha.className = "checklist-passo";
+  passos.forEach((passo, indice) => {
+    const linha = el("li", "checklist-passo");
+    const rotulo = el("label");
 
-    const caixa = document.createElement("input");
+    const caixa = el("input");
     caixa.type = "checkbox";
     caixa.checked = passo.feita;
-    caixa.disabled = true;
+    caixa.addEventListener("change", () => aoMarcar(indice, caixa.checked));
 
-    const texto = document.createElement("span");
-    texto.textContent = passo.descricao;
-
-    linha.appendChild(caixa);
-    linha.appendChild(texto);
+    rotulo.append(caixa, el("span", "", passo.descricao));
+    linha.appendChild(rotulo);
     lista.appendChild(linha);
+  });
+
+  if (passos.length === 0) {
+    lista.appendChild(el("li", "vazio-pequeno", "Nenhum passo ainda."));
   }
 
   return lista;
