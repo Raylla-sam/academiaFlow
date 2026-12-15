@@ -107,6 +107,8 @@ package dominio {
       # concluida: boolean
       # dataConclusao?: Date
       --
+      + constructor(id: string, titulo: string, descricao: string, workspaceId: string, dataLimite: Date, dataCriacao?: Date)
+      + marcarComoConcluida(agora?: Date): void
       + marcarComoConcluida(agora?: Date): void
       + verificarSeAtrasada(agora?: Date): boolean
       + calcularDiasRestantes(agora?: Date): number
@@ -127,6 +129,8 @@ package dominio {
       - checklist: ItemChecklist[]
       - linkEntrega?: string
       --
+      + constructor(id: string, titulo: string, descricao: string, workspaceId: string, dataLimite: Date, origem: Origem, linkEntrega?: string, dataCriacao?: Date)
+      + adicionarPasso(descricao: string): void
       + adicionarPasso(descricao: string): void
       + marcarPasso(indice: number, feita: boolean): void
       + listarChecklist(): readonly ItemChecklist[]
@@ -143,6 +147,8 @@ package dominio {
       - papelDoAluno: string
       - etapas: EtapaTrabalho[]
       --
+      + constructor(id: string, titulo: string, descricao: string, workspaceId: string, dataLimite: Date, papelDoAluno: string, colegasDeEquipe?: string[], etapas?: EtapaTrabalho[], dataCriacao?: Date, concluida?: boolean, dataConclusao?: Date)
+      + adicionarColega(nome: string): void
       + adicionarColega(nome: string): void
       + listarColegas(): readonly string[]
       + obterPapelDoAluno(): string
@@ -155,10 +161,13 @@ package dominio {
       + obterCategoria(): string
       + obterExibicaoFormatada(): string
       + paraDTO(): ItemDTO
+      - todasEtapasEntregues(): boolean
++     - criarEtapa(titulo: string, responsavel: string, entregue: boolean): EtapaTrabalho
++     - validarTexto(valor: string, mensagem: string): string
     }
     note right of TrabalhoEmGrupo
       Proposta: só conclui se todas as etapas
-      estiverem entregues (grupo confirma).
+      estiverem entregues.
     end note
 
     class Lembrete {
@@ -167,6 +176,7 @@ package dominio {
       - etiqueta: string
       - arquivado: boolean
       --
+      + constructor(id: string, titulo: string, descricao: string, workspaceId: string, etiqueta: string, dataAviso?: Date, fixado?: boolean, arquivado?: boolean, dataCriacao?: Date)
       + alternarFixacao(): void
       + arquivar(): void
       + obterEtiqueta(): string
@@ -176,6 +186,7 @@ package dominio {
       + obterCategoria(): string
       + obterExibicaoFormatada(): string
       + paraDTO(): ItemDTO
+      - validarEtiqueta(valor: string): string
     }
     note right of Lembrete
       estaPendente() só é true com dataAviso futura
@@ -230,6 +241,7 @@ package dominio {
     }
     class OrdenarPorOrigem {
       + comparar(a: ItemAcademico, b: ItemAcademico): number
+      - posicao(origem: Origem | undefined): number
     }
   }
 
