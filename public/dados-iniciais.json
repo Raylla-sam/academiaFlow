@@ -1,1 +1,277 @@
-{ "workspaces": [] }
+{
+  "nome": "Estudante de ADS",
+  "workspaces": [
+    {
+      "codigo": "ADS0304",
+      "nome": "Programação Orientada a Objetos",
+      "professor": "Iallen Gábio",
+      "salaOuLink": "Laboratório 2",
+      "horario": "Terça e Quinta, 18:00 - 20:00",
+      "itens": [
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "poo-01",
+          "titulo": "Lista 3 - Herança e polimorfismo",
+          "descricao": "Resolver os 10 exercícios da lista sobre herança, classes abstratas e polimorfismo.",
+          "workspaceId": "ADS0304",
+          "dataCriacao": "2026-12-01T19:00:00",
+          "dataLimite": "2026-12-10T23:59:00",
+          "concluida": false,
+          "origem": "PROFESSOR",
+          "checklist": [
+            { "descricao": "Exercícios 1 a 5", "feita": true },
+            { "descricao": "Exercícios 6 a 10", "feita": false }
+          ],
+          "linkEntrega": "https://classroom.google.com"
+        },
+        {
+          "tipo": "TRABALHO_EM_GRUPO",
+          "id": "poo-02",
+          "titulo": "Trabalho final - AcademiaFlow",
+          "descricao": "Sistema de organização de atividades e lembretes em TypeScript, com separação Visão x Domínio.",
+          "workspaceId": "ADS0304",
+          "dataCriacao": "2026-11-20T19:00:00",
+          "dataLimite": "2026-12-18T23:59:00",
+          "concluida": false,
+          "colegasDeEquipe": ["Hiago Medeiros", "Izabel Leticia", "Ana Beatriz"],
+          "papelDoAluno": "Persistência e camada de visão",
+          "etapas": [
+            { "titulo": "Diagrama de classes UML", "responsavel": "Izabel Leticia", "entregue": true },
+            { "titulo": "Classes do domínio", "responsavel": "Hiago Medeiros", "entregue": true },
+            { "titulo": "Telas e persistência", "responsavel": "Ana Beatriz", "entregue": false }
+          ]
+        },
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "poo-03",
+          "titulo": "Revisar interfaces e classes abstratas",
+          "descricao": "Reler o material do Livro e refazer os exemplos de Classes para a prova.",
+          "workspaceId": "ADS0304",
+          "dataCriacao": "2026-12-05T10:00:00",
+          "dataLimite": "2026-12-16T23:59:00",
+          "concluida": false,
+          "origem": "AUTOESTUDO",
+          "checklist": [
+            { "descricao": "Reler capitulo 4", "feita": true },
+            { "descricao": "Refazer exemplos no VS Code", "feita": false },
+            { "descricao": "Resumo em uma página", "feita": false }
+          ]
+        },
+        {
+          "tipo": "LEMBRETE",
+          "id": "poo-04",
+          "titulo": "Prova 2 de POO",
+          "descricao": "Conteúdo: herança, polimorfismo, interfaces e encapsulamento.",
+          "workspaceId": "ADS0304",
+          "dataCriacao": "2026-12-01T19:00:00",
+          "dataAviso": "2026-12-21T19:00:00",
+          "fixado": true,
+          "etiqueta": "Aviso de Aula",
+          "arquivado": false
+        }
+      ]
+    },
+    {
+      "codigo": "ADS0201",
+      "nome": "Banco de Dados",
+      "professor": "Wanderson Vasconcelos",
+      "salaOuLink": "Laboratório 2",
+      "horario": "Quarta, 18:00 - 22:00",
+      "itens": [
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "bd-01",
+          "titulo": "Modelagem ER de um Sistema",
+          "descricao": "Criar o diagrama entidade-relacionamento de um sistema escolhido pelos alunos.",
+          "workspaceId": "ADS0201",
+          "dataCriacao": "2026-11-25T19:00:00",
+          "dataLimite": "2026-12-05T23:59:00",
+          "concluida": true,
+          "dataConclusao": "2026-12-04T21:00:00",
+          "origem": "PROFESSOR",
+          "checklist": [
+            { "descricao": "Identificar entidades", "feita": true },
+            { "descricao": "Definir relacionamentos e cardinalidades", "feita": true }
+          ]
+        },
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "bd-02",
+          "titulo": "Lista de Exercicios",
+          "descricao": "Escrever 8 consultas usando algebra relacional.",
+          "workspaceId": "ADS0201",
+          "dataCriacao": "2026-12-08T19:00:00",
+          "dataLimite": "2026-12-17T23:59:00",
+          "concluida": false,
+          "origem": "PROFESSOR",
+          "checklist": [],
+          "linkEntrega": "https://classroom.google.com"
+        },
+        {
+          "tipo": "TRABALHO_EM_GRUPO",
+          "id": "bd-03",
+          "titulo": "Projeto de banco normalizado",
+          "descricao": "Normalizar o banco da Farmacia até a 3FN.",
+          "workspaceId": "ADS0201",
+          "dataCriacao": "2026-11-15T19:00:00",
+          "dataLimite": "2026-12-12T23:59:00",
+          "concluida": true,
+          "dataConclusao": "2026-12-11T22:00:00",
+          "colegasDeEquipe": ["Hiago Medeiros", "Ana Beatriz"],
+          "papelDoAluno": "Script SQL de criação",
+          "etapas": [
+            { "titulo": "Normalização até a 3FN", "responsavel": "Hiago Medeiros", "entregue": true },
+            { "titulo": "Script de criação das tabelas", "responsavel": "Raylla", "entregue": true },
+            { "titulo": "Inserção de dados de teste", "responsavel": "Ana Beatriz", "entregue": true }
+          ]
+        },
+        {
+          "tipo": "LEMBRETE",
+          "id": "bd-04",
+          "titulo": "Aula prática no laboratório",
+          "descricao": "Trazer notebook carregado com o PostgreSQL instalado.",
+          "workspaceId": "ADS0201",
+          "dataCriacao": "2026-12-08T19:00:00",
+          "dataAviso": "2026-12-15T19:00:00",
+          "fixado": false,
+          "etiqueta": "Material Necessário",
+          "arquivado": false
+        }
+      ]
+    },
+    {
+      "codigo": "ADS0105",
+      "nome": "Análise de Sistemas",
+      "professor": "Jeferson Soares",
+      "salaOuLink": "Sala 12",
+      "horario": "Quarta, 20:50 - 22:30",
+      "itens": [
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "as-01",
+          "titulo": "Levantamento de requisitos",
+          "descricao": "Listar requisitos funcionais e não funcionais do estudo de caso da clínica.",
+          "workspaceId": "ADS0105",
+          "dataCriacao": "2026-11-28T20:50:00",
+          "dataLimite": "2026-12-08T23:59:00",
+          "concluida": false,
+          "origem": "PROFESSOR",
+          "checklist": [
+            { "descricao": "Requisitos funcionais", "feita": true },
+            { "descricao": "Requisitos não funcionais", "feita": false }
+          ]
+        },
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "as-02",
+          "titulo": "Estudar diagramas de caso de uso",
+          "descricao": "Fazer o diagrama de casos de uso e relacionamentos.",
+          "workspaceId": "ADS0105",
+          "dataCriacao": "2026-12-02T10:00:00",
+          "dataLimite": "2026-12-12T23:59:00",
+          "concluida": true,
+          "dataConclusao": "2026-12-10T18:30:00",
+          "origem": "AUTOESTUDO",
+          "checklist": [
+            { "descricao": "Assistir à aula", "feita": true },
+            { "descricao": "Fazer 3 diagramas de exemplo", "feita": true }
+          ]
+        },
+        {
+          "tipo": "TRABALHO_EM_GRUPO",
+          "id": "as-03",
+          "titulo": "Documento de visão do sistema",
+          "descricao": "Elaborar o documento de visão com escopo, partes interessadas e funcionalidades principais.",
+          "workspaceId": "ADS0105",
+          "dataCriacao": "2026-12-01T20:50:00",
+          "dataLimite": "2026-12-20T23:59:00",
+          "concluida": false,
+          "colegasDeEquipe": ["Izabel Leticia"],
+          "papelDoAluno": "Escopo e partes interessadas",
+          "etapas": [
+            { "titulo": "Escopo do sistema", "responsavel": "Raylla", "entregue": true },
+            { "titulo": "Partes interessadas", "responsavel": "Raylla", "entregue": false },
+            { "titulo": "Funcionalidades principais", "responsavel": "Izabel Leticia", "entregue": false }
+          ]
+        },
+        {
+          "tipo": "LEMBRETE",
+          "id": "as-04",
+          "titulo": "Entrega do documento pelo Classroom",
+          "descricao": "O professor só aceita a entrega em PDF, com o nome de todos os integrantes na capa.",
+          "workspaceId": "ADS0105",
+          "dataCriacao": "2026-12-03T20:50:00",
+          "dataAviso": "2026-12-19T23:59:00",
+          "fixado": true,
+          "etiqueta": "Recado do Professor",
+          "arquivado": false
+        }
+      ]
+    },
+    {
+      "codigo": "ADS0203",
+      "nome": "Estruturas de Dados",
+      "professor": "Jonathas Cruz",
+      "salaOuLink": "Laboratório 1",
+      "horario": "Sexta, 19:00 - 22:30",
+      "itens": [
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "ed-01",
+          "titulo": "Implementar pilha e fila",
+          "descricao": "Implementar pilha e fila com vetor e com lista encadeada.",
+          "workspaceId": "ADS0203",
+          "dataCriacao": "2026-12-04T19:00:00",
+          "dataLimite": "2026-12-15T23:59:00",
+          "concluida": false,
+          "origem": "PROFESSOR",
+          "checklist": [
+            { "descricao": "Pilha com vetor", "feita": true },
+            { "descricao": "Fila com vetor", "feita": true },
+            { "descricao": "Versões com lista encadeada", "feita": false }
+          ],
+          "linkEntrega": "https://github.com"
+        },
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "ed-02",
+          "titulo": "Lista de exercícios",
+          "descricao": "Resolver atividades da plataforma.",
+          "workspaceId": "ADS0203",
+          "dataCriacao": "2026-11-20T19:00:00",
+          "dataLimite": "2026-11-30T23:59:00",
+          "concluida": true,
+          "dataConclusao": "2026-11-29T16:00:00",
+          "origem": "PROFESSOR",
+          "checklist": []
+        },
+        {
+          "tipo": "ATIVIDADE_PRATICA",
+          "id": "ed-03",
+          "titulo": "Praticar deque Circular",
+          "descricao": "Implementar deque circular em TypeScript.",
+          "workspaceId": "ADS0203",
+          "dataCriacao": "2026-12-10T21:00:00",
+          "dataLimite": "2026-12-28T23:59:00",
+          "concluida": false,
+          "origem": "AUTOESTUDO",
+          "checklist": [
+            { "descricao": "Implementação do deque circular", "feita": false },
+            { "descricao": "Testes unitários", "feita": false }
+          ]
+        },
+        {
+          "tipo": "LEMBRETE",
+          "id": "ed-04",
+          "titulo": "Material da aula de grafos",
+          "descricao": "Baixar os slides e o código de exemplo antes da próxima aula.",
+          "workspaceId": "ADS0203",
+          "dataCriacao": "2026-12-11T19:00:00",
+          "fixado": false,
+          "etiqueta": "Material Necessário",
+          "arquivado": false
+        }
+      ]
+    }
+  ]
+}
